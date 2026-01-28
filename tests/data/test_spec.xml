@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Asterix>
+    <Category id="231" name="Test Category - XML Format" ver="1.0">
+        <DataItemDescription>
+            <DataItem id="010" rule="mandatory">
+                <DataItemName>Data Source Identifier</DataItemName>
+                <DataItemDefinition>Identification of the system sending the data.</DataItemDefinition>
+                <DataItemFormat desc="Two-byte fixed length data item.">
+                    <Fixed length="2">
+                        <Bits from="16" to="9">
+                            <BitsShortName>SAC</BitsShortName>
+                            <BitsName>System Area Code</BitsName>
+                        </Bits>
+                        <Bits from="8" to="1">
+                            <BitsShortName>SIC</BitsShortName>
+                            <BitsName>System Identification Code</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="140" rule="optional">
+                <DataItemName>Time of Day</DataItemName>
+                <DataItemDefinition>Absolute time stamping expressed as UTC.</DataItemDefinition>
+                <DataItemFormat desc="Three-byte fixed length data item.">
+                    <Fixed length="3">
+                        <Bits from="24" to="1" encode="unsigned">
+                            <BitsShortName>ToD</BitsShortName>
+                            <BitsName>Time of Day</BitsName>
+                            <BitsUnit scale="0.0078125">s</BitsUnit>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="020" rule="optional">
+                <DataItemName>Target Report Descriptor</DataItemName>
+                <DataItemDefinition>Type and characteristics of the radar data.</DataItemDefinition>
+                <DataItemFormat desc="Variable length data item with primary and extension parts.">
+                    <Variable>
+                        <Fixed length="1">
+                            <Bits from="8" to="6">
+                                <BitsShortName>TYP</BitsShortName>
+                                <BitsName>Type of detection</BitsName>
+                            </Bits>
+                            <Bits bit="5">
+                                <BitsShortName>SIM</BitsShortName>
+                                <BitsName>Simulated target report</BitsName>
+                                <BitsValue val="0">Actual target report</BitsValue>
+                                <BitsValue val="1">Simulated target report</BitsValue>
+                            </Bits>
+                            <Bits bit="4">
+                                <BitsShortName>RDP</BitsShortName>
+                                <BitsName>RDP Chain</BitsName>
+                                <BitsValue val="0">Report from RDP Chain 1</BitsValue>
+                                <BitsValue val="1">Report from RDP Chain 2</BitsValue>
+                            </Bits>
+                            <Bits bit="3">
+                                <BitsShortName>SPI</BitsShortName>
+                                <BitsName>Special Position Identification</BitsName>
+                                <BitsValue val="0">Absence of SPI</BitsValue>
+                                <BitsValue val="1">Special Position Identification</BitsValue>
+                            </Bits>
+                            <Bits bit="2">
+                                <BitsShortName>RAB</BitsShortName>
+                                <BitsName>Report from Aircraft Beacon</BitsName>
+                                <BitsValue val="0">Report from aircraft transponder</BitsValue>
+                                <BitsValue val="1">Report from field monitor</BitsValue>
+                            </Bits>
+                            <Bits bit="1" fx="1">
+                                <BitsShortName>FX</BitsShortName>
+                                <BitsName>Field Extension Indicator</BitsName>
+                                <BitsValue val="0">End of Data Item</BitsValue>
+                                <BitsValue val="1">Extension into next extent</BitsValue>
+                            </Bits>
+                        </Fixed>
+                    </Variable>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="070" rule="optional">
+                <DataItemName>Mode 3/A Code in Octal Representation</DataItemName>
+                <DataItemDefinition>Mode-3/A code converted into octal representation.</DataItemDefinition>
+                <DataItemFormat desc="Two-byte fixed length data item.">
+                    <Fixed length="2">
+                        <Bits bit="16">
+                            <BitsShortName>V</BitsShortName>
+                            <BitsName>Validated</BitsName>
+                            <BitsValue val="0">Code validated</BitsValue>
+                            <BitsValue val="1">Code not validated</BitsValue>
+                        </Bits>
+                        <Bits bit="15">
+                            <BitsShortName>G</BitsShortName>
+                            <BitsName>Garbled</BitsName>
+                            <BitsValue val="0">Default</BitsValue>
+                            <BitsValue val="1">Garbled code</BitsValue>
+                        </Bits>
+                        <Bits bit="14">
+                            <BitsShortName>L</BitsShortName>
+                            <BitsName>Local</BitsName>
+                            <BitsValue val="0">Mode-3/A code derived from transponder reply</BitsValue>
+                            <BitsValue val="1">Mode-3/A code not extracted during last scan</BitsValue>
+                        </Bits>
+                        <Bits bit="13">
+                            <BitsShortName>spare</BitsShortName>
+                            <BitsName>Spare bit</BitsName>
+                        </Bits>
+                        <Bits from="12" to="1">
+                            <BitsShortName>MODE3A</BitsShortName>
+                            <BitsName>Mode-3/A reply in octal representation</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+        </DataItemDescription>
+        <UAP>
+            <UAPItem frn="1">010</UAPItem>
+            <UAPItem frn="2">140</UAPItem>
+            <UAPItem frn="3">020</UAPItem>
+            <UAPItem frn="4">070</UAPItem>
+        </UAP>
+    </Category>
+</Asterix>

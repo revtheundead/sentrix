@@ -1,0 +1,104 @@
+{
+    "categories": [
+        {
+            "number": 243,
+            "title": "Multi-Category Test - Category 243",
+            "edition": {"major": 1, "minor": 0},
+            "catalogue": [
+                {
+                    "name": "010",
+                    "title": "Data Source Identifier",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {
+                            "type": "Group",
+                            "items": [
+                                {
+                                    "name": "SAC",
+                                    "title": "System Area Code",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {"type": "Element", "size": 8, "encode": {"type": "Unsigned"}}
+                                    }
+                                },
+                                {
+                                    "name": "SIC",
+                                    "title": "System Identification Code",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {"type": "Element", "size": 8, "encode": {"type": "Unsigned"}}
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "020",
+                    "title": "Message Type",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {"type": "Element", "size": 8, "encode": {"type": "Unsigned"}}
+                    }
+                }
+            ],
+            "uap": {"tag": "Uap", "contents": ["010", "020"]}
+        },
+        {
+            "number": 244,
+            "title": "Multi-Category Test - Category 244",
+            "edition": {"major": 1, "minor": 1},
+            "catalogue": [
+                {
+                    "name": "010",
+                    "title": "Data Source Identifier",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {
+                            "type": "Group",
+                            "items": [
+                                {
+                                    "name": "SAC",
+                                    "title": "System Area Code",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {"type": "Element", "size": 8, "encode": {"type": "Unsigned"}}
+                                    }
+                                },
+                                {
+                                    "name": "SIC",
+                                    "title": "System Identification Code",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {"type": "Element", "size": 8, "encode": {"type": "Unsigned"}}
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "140",
+                    "title": "Time of Day",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {
+                            "type": "Element",
+                            "size": 24,
+                            "encode": {"type": "Quantity", "fractionalBits": 7, "scale": 1, "unit": "s"}
+                        }
+                    }
+                },
+                {
+                    "name": "030",
+                    "title": "Service Identifier",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {"type": "Element", "size": 8, "encode": {"type": "Unsigned"}}
+                    }
+                }
+            ],
+            "uap": {"tag": "Uap", "contents": ["010", "140", "030"]}
+        }
+    ]
+}

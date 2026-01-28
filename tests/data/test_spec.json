@@ -1,0 +1,143 @@
+{
+    "categories": [
+        {
+            "number": 230,
+            "title": "Test Category - ASTERIX JSON Format",
+            "edition": {
+                "major": 1,
+                "minor": 0
+            },
+            "catalogue": [
+                {
+                    "name": "010",
+                    "title": "Data Source Identifier",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {
+                            "type": "Group",
+                            "items": [
+                                {
+                                    "name": "SAC",
+                                    "title": "System Area Code",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 8,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "SIC",
+                                    "title": "System Identification Code",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 8,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "140",
+                    "title": "Time of Day",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {
+                            "type": "Element",
+                            "size": 24,
+                            "encode": {
+                                "type": "Quantity",
+                                "fractionalBits": 7,
+                                "scale": 1,
+                                "unit": "s"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "020",
+                    "title": "Target Report Descriptor",
+                    "rule": {
+                        "type": "ContextFree",
+                        "content": {
+                            "type": "Extended",
+                            "items": [
+                                {
+                                    "name": "TYP",
+                                    "title": "Type",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 3,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "SIM",
+                                    "title": "Simulated",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 1,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "RDP",
+                                    "title": "RDP Chain",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 1,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "SPI",
+                                    "title": "Special Position Indication",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 1,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "RAB",
+                                    "title": "Report from Aircraft Beacon",
+                                    "rule": {
+                                        "type": "ContextFree",
+                                        "content": {
+                                            "type": "Element",
+                                            "size": 1,
+                                            "encode": {"type": "Unsigned"}
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            ],
+            "uap": {
+                "tag": "Uap",
+                "contents": ["010", "140", "020"]
+            }
+        }
+    ]
+}

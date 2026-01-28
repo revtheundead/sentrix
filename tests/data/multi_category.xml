@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Asterix>
+    <Category id="245" name="Multi-Category Test - Category 245" ver="1.0">
+        <DataItemDescription>
+            <DataItem id="010" rule="mandatory">
+                <DataItemName>Data Source Identifier</DataItemName>
+                <DataItemDefinition>Identification of the system sending the data.</DataItemDefinition>
+                <DataItemFormat desc="Two-byte fixed length.">
+                    <Fixed length="2">
+                        <Bits from="16" to="9">
+                            <BitsShortName>SAC</BitsShortName>
+                            <BitsName>System Area Code</BitsName>
+                        </Bits>
+                        <Bits from="8" to="1">
+                            <BitsShortName>SIC</BitsShortName>
+                            <BitsName>System Identification Code</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="020" rule="optional">
+                <DataItemName>Message Type</DataItemName>
+                <DataItemFormat desc="One-byte fixed length.">
+                    <Fixed length="1">
+                        <Bits from="8" to="1">
+                            <BitsShortName>TYPE</BitsShortName>
+                            <BitsName>Message Type</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+        </DataItemDescription>
+        <UAP>
+            <UAPItem frn="1">010</UAPItem>
+            <UAPItem frn="2">020</UAPItem>
+        </UAP>
+    </Category>
+
+    <Category id="246" name="Multi-Category Test - Category 246" ver="1.1">
+        <DataItemDescription>
+            <DataItem id="010" rule="mandatory">
+                <DataItemName>Data Source Identifier</DataItemName>
+                <DataItemDefinition>Identification of the system sending the data.</DataItemDefinition>
+                <DataItemFormat desc="Two-byte fixed length.">
+                    <Fixed length="2">
+                        <Bits from="16" to="9">
+                            <BitsShortName>SAC</BitsShortName>
+                            <BitsName>System Area Code</BitsName>
+                        </Bits>
+                        <Bits from="8" to="1">
+                            <BitsShortName>SIC</BitsShortName>
+                            <BitsName>System Identification Code</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="140" rule="optional">
+                <DataItemName>Time of Day</DataItemName>
+                <DataItemDefinition>Absolute time stamping.</DataItemDefinition>
+                <DataItemFormat desc="Three-byte fixed length.">
+                    <Fixed length="3">
+                        <Bits from="24" to="1" encode="unsigned">
+                            <BitsShortName>ToD</BitsShortName>
+                            <BitsName>Time of Day</BitsName>
+                            <BitsUnit scale="0.0078125">s</BitsUnit>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="030" rule="optional">
+                <DataItemName>Sequence Number</DataItemName>
+                <DataItemFormat desc="Two-byte fixed length.">
+                    <Fixed length="2">
+                        <Bits from="16" to="1">
+                            <BitsShortName>SEQ</BitsShortName>
+                            <BitsName>Sequence Number</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+        </DataItemDescription>
+        <UAP>
+            <UAPItem frn="1">010</UAPItem>
+            <UAPItem frn="2">140</UAPItem>
+            <UAPItem frn="3">030</UAPItem>
+        </UAP>
+    </Category>
+
+    <Category id="247" name="Multi-Category Test - Category 247" ver="2.0">
+        <DataItemDescription>
+            <DataItem id="010" rule="mandatory">
+                <DataItemName>Data Source Identifier</DataItemName>
+                <DataItemFormat desc="Two-byte fixed length.">
+                    <Fixed length="2">
+                        <Bits from="16" to="9">
+                            <BitsShortName>SAC</BitsShortName>
+                            <BitsName>System Area Code</BitsName>
+                        </Bits>
+                        <Bits from="8" to="1">
+                            <BitsShortName>SIC</BitsShortName>
+                            <BitsName>System Identification Code</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+            <DataItem id="015" rule="optional">
+                <DataItemName>Service Identifier</DataItemName>
+                <DataItemFormat desc="One-byte fixed length.">
+                    <Fixed length="1">
+                        <Bits from="8" to="1">
+                            <BitsShortName>SID</BitsShortName>
+                            <BitsName>Service ID</BitsName>
+                        </Bits>
+                    </Fixed>
+                </DataItemFormat>
+            </DataItem>
+        </DataItemDescription>
+        <UAP>
+            <UAPItem frn="1">010</UAPItem>
+            <UAPItem frn="2">015</UAPItem>
+        </UAP>
+    </Category>
+</Asterix>
